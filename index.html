@@ -16,55 +16,55 @@ body {
 }
 
 .calculator {
-  background: white;
-  border-radius: 24px;
+  background: #1c1c1c;
+  border-radius: 30px;
   padding: 20px;
-  width: 260px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  width: 280px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
 }
 
 .display {
-  color: #333;
-  font-size: 36px;
+  color: white;
+  font-size: 42px;
   text-align: right;
-  margin-bottom: 15px;
-  height: 50px;
+  margin-bottom: 20px;
+  min-height: 60px;
 }
 
 .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 button {
-  height: 50px;
+  height: 60px;
   border: none;
-  border-radius: 16px;
-  font-size: 18px;
-  color: #333;
-  background: #f0f0f0;
+  border-radius: 50%;
+  font-size: 20px;
+  color: white;
+  background: #333;
   cursor: pointer;
-  transition: 0.2s;
 }
 
-button:hover {
-  background: #e0e0e0;
+button:active {
+  opacity: 0.7;
 }
 
-.operator {
-  background: #ffd166;
+.gray {
+  background: #a5a5a5;
+  color: black;
 }
 
-.equal {
+.orange {
+  background: #ff9f0a;
+}
+
+.zero {
   grid-column: span 2;
-  background: #57cc99;
-  color: white;
-}
-
-.clear {
-  background: #ff6b6b;
-  color: white;
+  border-radius: 30px;
+  text-align: left;
+  padding-left: 22px;
 }
 </style>
 </head>
@@ -75,27 +75,29 @@ button:hover {
   <div class="display" id="display">0</div>
 
   <div class="buttons">
-    <button class="clear" onclick="clearDisplay()">C</button>
-    <button onclick="append('/')">÷</button>
-    <button onclick="append('*')">×</button>
-    <button onclick="append('-')">−</button>
+    <button class="gray" onclick="clearDisplay()">C</button>
+    <button class="gray" onclick="toggleSign()">±</button>
+    <button class="gray" onclick="append('%')">%</button>
+    <button class="orange" onclick="append('/')">÷</button>
 
     <button onclick="append('7')">7</button>
     <button onclick="append('8')">8</button>
     <button onclick="append('9')">9</button>
-    <button onclick="append('+')">+</button>
+    <button class="orange" onclick="append('*')">×</button>
 
     <button onclick="append('4')">4</button>
     <button onclick="append('5')">5</button>
     <button onclick="append('6')">6</button>
-    <button onclick="append('.')">.</button>
+    <button class="orange" onclick="append('-')">−</button>
 
     <button onclick="append('1')">1</button>
     <button onclick="append('2')">2</button>
     <button onclick="append('3')">3</button>
-    <button class="equal" onclick="calculate()">=</button>
+    <button class="orange" onclick="append('+')">+</button>
 
-    <button onclick="append('0')">0</button>
+    <button class="zero" onclick="append('0')">0</button>
+    <button onclick="append('.')">.</button>
+    <button class="orange" onclick="calculate()">=</button>
   </div>
 </div>
 
@@ -114,9 +116,13 @@ function clearDisplay() {
   display.innerText = "0";
 }
 
+function toggleSign() {
+  display.innerText = String(Number(display.innerText) * -1);
+}
+
 function calculate() {
   try {
-    display.innerText = eval(display.innerText);
+    display.innerText = eval(display.innerText.replace('%','/100'));
   } catch {
     display.innerText = "Error";
   }
